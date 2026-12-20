@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Blog Platform{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="{{ url_for('posts.index') }}" class="brand">BlogPlatform</a>
+      <nav class="nav-links">
+        {% if current_user.is_authenticated %}
+          <a href="{{ url_for('posts.create') }}" class="btn btn-primary">New Post</a>
+          <span class="nav-user">{{ current_user.username }}</span>
+          <form method="POST" action="{{ url_for('auth.logout') }}" class="inline-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-ghost">Log Out</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('auth.login') }}" class="btn btn-ghost">Log In</a>
+          <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Register</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    {% if error_title %}
+      <section class="card">
+        <h1>{{ error_title }}</h1>
+        <p>{{ error_message }}</p>
+        <a href="{{ url_for('posts.index') }}" class="btn btn-primary">Back Home</a>
+      </section>
+    {% else %}
+      {% block content %}{% endblock %}
+    {% endif %}
+  </main>
+</body>
+</html>

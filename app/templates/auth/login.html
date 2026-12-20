@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Log In — Blog Platform{% endblock %}
+
+{% block content %}
+<section class="card form-card">
+  <h1>Log In</h1>
+  <form method="POST" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="field">
+      {{ form.email.label }}
+      {{ form.email(class="input") }}
+      {% for err in form.email.errors %}<span class="error">{{ err }}</span>{% endfor %}
+    </div>
+    <div class="field">
+      {{ form.password.label }}
+      {{ form.password(class="input") }}
+      {% for err in form.password.errors %}<span class="error">{{ err }}</span>{% endfor %}
+    </div>
+    {{ form.submit(class="btn btn-primary") }}
+  </form>
+</section>
+{% endblock %}

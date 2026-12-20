@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} — Blog Platform{% endblock %}
+
+{% block content %}
+<article class="card">
+  <h1>{{ post.title }}</h1>
+  <p class="meta">
+    By <strong>{{ post.author.username }}</strong> · Published {{ post.created_at.strftime('%b %d, %Y') }}
+    {% if post.updated_at > post.created_at %}
+      · Updated {{ post.updated_at.strftime('%b %d, %Y') }}
+    {% endif %}
+  </p>
+
+  <div class="post-content">{{ post.content }}</div>
+
+  {% if current_user.is_authenticated and current_user.id == post.author_id %}
+    <div class="actions">
+      <a href="{{ url_for('posts.edit', post_id=post.id) }}" class="btn btn-primary">Edit</a>
+      <form method="POST" action="{{ url_for('posts.delete', post_id=post.id) }}"
+            onsubmit="return confirm('Delete this post permanently?');" class="inline-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-danger">Delete</button>
+      </form>
+    </div>
+  {% endif %}
+</article>
+{% endblock %}
