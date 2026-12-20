@@ -116,6 +116,8 @@ def test_post_crud_and_owner_authorization(app, client):
         assert updated.title == "Alice Updated Post"
         assert updated.content == "Updated content from Alice."
 
+    assert b"Alice Updated Post" in res_update.data
+
     res_del = client.post(f"/posts/{post_id}/delete", follow_redirects=True)
     assert res_del.status_code == 200
     with app.app_context():
