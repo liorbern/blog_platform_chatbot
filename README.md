@@ -1,2 +1,2 @@
 # blog_platform_chatbot
-blog platform with chatbot
+Blog platform with chatbot
